@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMILY</title>
+    
+    <link rel="icon" type="image/png" href="mighty.png">
+    <link rel="apple-touch-icon" href="mighty.png">
+    <link rel="stylesheet" href="style.css?v=8">
+</head>
+<body>
+
+    <div id="preloader">
+        <svg class="progress-ring" width="120" height="120">
+            <circle class="progress-ring__circle" stroke="url(#silverGradient)" stroke-width="8" stroke-linecap="round" fill="transparent" r="52" cx="60" cy="60"/>
+            <defs>
+                <linearGradient id="silverGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#333" />
+                    <stop offset="50%" stop-color="#fff" />
+                    <stop offset="100%" stop-color="#333" />
+                </linearGradient>
+            </defs>
+        </svg>
+    </div>
+
+    <div class="bg-mighty"></div>
+
+    <div class="timer-container">
+        <div class="digits-row" id="timer">
+            <div class="group"><span id="days">00</span><label>ДНЕЙ</label></div>
+            <div class="group"><span id="hours">00</span><label>ЧАСОВ</label></div>
+            <div class="group"><span id="minutes">00</span><label>МИНУТ</label></div>
+            <div class="group"><span id="seconds">00</span><label>СЕКУНД</label></div>
+        </div>
+        
+        <a href="https://band.link/jcI2Q" target="_blank" class="presave-btn">ПРЕСЕЙВ</a>
+    </div>
+
+    <div id="release-block" class="hidden">
+        <div class="wave wave-tl"></div>
+        <div class="wave wave-br"></div>
+        
+        <div class="frame">
+            <div class="cover-wrapper">
+                <img src="mightyy.jpg" class="cover" alt="Cover">
+            </div>
+            <a href="https://band.link/jcI2Q" target="_blank" class="btn">
+                <span>СЛУШАТЬ</span>
+            </a>
+        </div>
+    </div>
+
+    <audio id="pulse-sound" src="pulse.mp3" preload="auto"></audio>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="script.js?v=7"></script>
+</body>
+</html>

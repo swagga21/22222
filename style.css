@@ -1,0 +1,232 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@900&display=swap');
+
+@font-face {
+    font-family: 'DrukWide';
+    src: url('drukwide.otf') format('opentype');
+    font-weight: bold; font-style: normal;
+}
+
+@font-face {
+    font-family: 'Zeppelin51';
+    src: url('zeppelin51.otf') format('opentype');
+    font-weight: normal; font-style: normal;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; outline: none; }
+
+body {
+    background-color: #000;
+    height: 100vh; width: 100vw;
+    display: flex; justify-content: center; align-items: center;
+    overflow: hidden; color: #fff; font-family: 'Inter', sans-serif;
+}
+
+body::before {
+    content: ""; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    z-index: 2; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    opacity: 0.06;
+}
+
+.bg-mighty {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: url('mighty.jpg') no-repeat;
+    background-position: center center; background-size: 35%;
+    z-index: 1; filter: blur(5px); transform: scale(1.05);
+    transition: all 2s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.bg-mighty.released { filter: blur(4px) brightness(0.5) !important; }
+
+.timer-container { z-index: 10; position: relative; width: 100%; display: flex; justify-content: center; transition: opacity 0.5s ease; }
+.digits-row { display: flex; justify-content: center; gap: 20px; width: 100%; max-width: 1200px; }
+.group { display: flex; flex-direction: column; align-items: center; }
+.group span {
+    font-family: 'Zeppelin51', sans-serif;
+    font-size: 7.5rem; color: #ffffff; line-height: 0.8;
+}
+.group label { font-size: 0.9rem; color: #fff; letter-spacing: 4px; margin-top: 10px; font-weight: 900; text-transform: uppercase; }
+
+.hidden { display: none !important; }
+
+#release-block {
+    position: fixed; top: 0; left: 0; z-index: 20;
+    background: rgba(0,0,0,0.4);
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; animation: fadeInBg 0.8s ease forwards;
+    backdrop-filter: blur(2px);
+}
+
+@keyframes fadeInBg { to { opacity: 1; } }
+
+.wave {
+    position: absolute; border-radius: 50%; border: 7px solid rgba(255, 255, 255, 0.4);
+    width: 100px; height: 100px; opacity: 0; pointer-events: none;
+}
+
+.wave-tl { top: -50px; left: -50px; animation: shockwave 1.5s cubic-bezier(0.25, 1, 0.5, 1) 0.2s forwards; }
+.wave-br { bottom: -50px; right: -50px; animation: shockwave 1.5s cubic-bezier(0.25, 1, 0.5, 1) 0.5s forwards; }
+
+@keyframes shockwave {
+    0% { transform: scale(0.1); opacity: 1; }
+    100% { transform: scale(35); opacity: 0; }
+}
+
+.frame {
+    display: flex; flex-direction: column; align-items: center; gap: 45px;
+    opacity: 0; transform: scale(0.7); animation: popUp 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.6s forwards;
+}
+
+@keyframes popUp { to { opacity: 1; transform: scale(1); } }
+
+.cover-wrapper {
+    position: relative; padding: 6px;
+    background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4); overflow: hidden;
+}
+
+.cover { width: 400px; max-width: 85vw; display: block; border-radius: 6px; position: relative; z-index: 2; }
+
+.btn {
+    display: inline-block; color: #fff; padding: 20px 60px; text-decoration: none;
+    font-family: 'DrukWide', sans-serif; font-size: 1.4rem; font-weight: bold;
+    text-transform: uppercase; letter-spacing: 1px;
+    background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border-radius: 100px; border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.1), 0 15px 35px rgba(0, 0, 0, 0.4);
+    cursor: pointer; transition: all 0.3s ease;
+}
+
+.btn span {
+    color: rgba(255, 255, 255, 0.4);
+    filter: drop-shadow(0px 1px 2px rgba(0,0,0,0.5));
+    transition: all 0.3s ease;
+}
+
+@media (hover: hover) {
+    .btn:hover { transform: translateY(-1px); }
+    .btn:hover span {
+        color: #ffffff;
+        text-shadow: 0 0 15px rgba(255, 255, 255, 0.8), 0 0 25px rgba(255, 255, 255, 0.6);
+    }
+}
+
+.btn.mobile-glow span {
+    color: #ffffff !important;
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.8), 0 0 25px rgba(255, 255, 255, 0.6) !important;
+}
+
+#preloader {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000;
+    z-index: 9999; display: flex; justify-content: center; align-items: center;
+    transition: opacity 0.8s ease, visibility 0.8s;
+}
+
+.progress-ring { transform: rotate(-90deg); }
+.progress-ring__circle { stroke-dasharray: 326.72; stroke-dashoffset: 326.72; transition: stroke-dashoffset 0.1s; }
+#preloader.loaded { opacity: 0; visibility: hidden; }
+
+/* === МОБИЛЬНАЯ АДАПТАЦИЯ === */
+@media (max-width: 768px) {
+    .bg-mighty {
+        background-size: 80% !important;
+        background-position: center center;
+        opacity: 1;
+    }
+    
+    .bg-mighty.released {
+        opacity: 0.4 !important; 
+    }
+    
+    .digits-row {
+        gap: 1.5vw;
+        padding: 0 3vw;
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .group { flex: 1; }
+    
+    .group span {
+        font-size: 10vw;
+        min-width: 0;
+        width: 100%;
+        text-align: center;
+    }
+    
+    .group label {
+        font-size: 10px;
+        letter-spacing: 1px;
+        margin-top: 5px;
+    }
+
+    .cover { width: 80vw; }
+    .btn { padding: 15px 40px; font-size: 1.1rem; }
+}
+
+@media (max-width: 480px) {
+    .bg-mighty { background-size: cover !important; }
+    .group span { font-size: 10vw; }
+    .digits-row { gap: 2vw; }
+}
+
+/* ========================================================================= */
+/* ДОБАВЛЕНО ДЛЯ КНОПКИ ПРЕСЕЙВА (НИ ОДНА СТАРАЯ СТРОЧКА ВЫШЕ НЕ ТРОНУТА)    */
+/* ========================================================================= */
+
+.timer-container {
+    flex-direction: column;
+    align-items: center;
+}
+
+.presave-btn {
+    display: inline-block;
+    color: rgba(255, 255, 255, 0.8);
+    padding: 15px 50px;
+    margin-top: 40px;
+    text-decoration: none;
+    font-family: 'DrukWide', sans-serif;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 100px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.1), 0 15px 35px rgba(0, 0, 0, 0.4);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 20;
+}
+
+@media (hover: hover) {
+    .presave-btn:hover {
+        transform: translateY(-2px);
+        color: #ffffff;
+        text-shadow: 0 0 15px rgba(255, 255, 255, 0.8), 0 0 25px rgba(255, 255, 255, 0.6);
+        box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.2), 0 20px 40px rgba(0, 0, 0, 0.6);
+    }
+}
+@media (max-width: 768px) {
+    /* ... твои старые стили, не трогаем их ... */
+
+    /* ДОБАВИТЬ ЭТО: Железобетонно ставим в колонку (кнопка под таймером) */
+    .timer-container {
+        flex-direction: column !important;
+        align-items: center !important;
+    }
+
+    /* ДОБАВИТЬ ЭТО: Убиваем синий цвет и центрируем */
+    .presave-btn {
+        margin-top: 30px !important; /* Отступ от цифр на мобиле */
+        color: #ffffff !important;   /* Перебиваем синий цвет */
+        text-decoration: none !important;
+        -webkit-text-fill-color: #ffffff !important; /* Гарантированно убиваем синий в Safari */
+        display: inline-block !important;
+    }
+}
